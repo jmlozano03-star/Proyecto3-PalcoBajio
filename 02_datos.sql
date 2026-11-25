@@ -5,9 +5,7 @@
 -- MOTOR: ORACLE DATABASE
 -- =========================================================
 
-SET DEFINE OFF;
-ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS';
- 
+
 -- CATEGORIAS 
 INSERT INTO CATEGORIA (id_categoria, nombre) 
   VALUES (1, 'Concierto');
