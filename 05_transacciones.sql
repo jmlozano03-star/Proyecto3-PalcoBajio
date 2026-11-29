@@ -29,8 +29,8 @@ WHERE c.ID_FUNCION = 7
 GROUP BY c.ID_FUNCION, b.ID_ASIENTO;
 
 -- Resultado observado:
--- ID_FUNCION = 7; ID_ASIENTO = 103; BOLETOS_REGISTRADOS = 1;
--- BOLETOS_VIGENTES = 1.
+ID_FUNCION = 7; ID_ASIENTO = 103; BOLETOS_REGISTRADOS = 1;
+BOLETOS_VIGENTES = 1.
 
 
 /* ============================================================================
@@ -44,28 +44,28 @@ GROUP BY c.ID_FUNCION, b.ID_ASIENTO;
    ============================================================================ */
 
 -- SESIÓN 1: bloquear la fila del asiento.
--- SELECT *
--- FROM ASIENTO
--- WHERE ID_ASIENTO = 103
--- FOR UPDATE;
+SELECT *
+FROM ASIENTO
+WHERE ID_ASIENTO = 103
+FOR UPDATE;
 
 -- SESIÓN 2: intentar obtener el bloqueo durante un máximo de 10 segundos.
--- SELECT *
--- FROM ASIENTO
--- WHERE ID_ASIENTO = 103
--- FOR UPDATE WAIT 10;
+SELECT *
+FROM ASIENTO
+WHERE ID_ASIENTO = 103
+FOR UPDATE WAIT 10;
 
 -- SESIÓN 1: liberar el bloqueo.
--- COMMIT;
+COMMIT;
 
 -- SESIÓN 2: después de liberarse el bloqueo, volver a intentar.
--- SELECT *
--- FROM ASIENTO
--- WHERE ID_ASIENTO = 103
--- FOR UPDATE WAIT 10;
+SELECT *
+FROM ASIENTO
+WHERE ID_ASIENTO = 103
+FOR UPDATE WAIT 10;
 
 -- SESIÓN 2: liberar el bloqueo de prueba.
--- ROLLBACK;
+ROLLBACK;
 
 
 /* ============================================================================
